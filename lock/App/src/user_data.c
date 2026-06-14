@@ -96,7 +96,7 @@ void onCmdSetDeviceStatus(uint8_t *data, uint8_t length)
     }
 
     
-    if(lock.lockState != lockSetState){
+    if(lock.lockState != lockSetState || lock.faultControl.faultFlag){  //lock.faultControl.faultFlag为1时，说明上次操作失败，允许重试
         /* set dev state here */
         if(lockSetState)    lock.lockTaskState = LOCK_TASK_STATE_BACKWARD;//lock
         else                lock.lockTaskState = LOCK_TASK_STATE_FORWARD;//unlock
@@ -104,7 +104,7 @@ void onCmdSetDeviceStatus(uint8_t *data, uint8_t length)
         lock.cmdControl.operateResult.sendCmdEnable = CMD_ENABLE;
         lock.cmdControl.operateResult.sendCmdDelay = 0;
     }
-    
+
     lock.autoLockEnable = 0;
 
     /* send ack msg here */

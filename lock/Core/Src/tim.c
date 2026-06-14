@@ -136,6 +136,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
             appSetMotorState(MOTOR_STOP);
             lock.lockTaskState = LOCK_TASK_STATE_IDLE;
             lock.autoLockEnable = 0;
+            lock.faultControl.faultFlag = 1;
             lock.cmdControl.reportLockFaultAlarm.sendCmdEnable = CMD_ENABLE;
             lock.cmdControl.reportLockFaultAlarm.sendCmdDelay = 0;
           }

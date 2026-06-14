@@ -23,7 +23,7 @@
 #define DELAY_BASE                  (10)//100ms*10 = 1s
 #define FLASH_FREQ                  (1)
 #define FAULT_DECT_TIME             (2)
-#define SW_VERSION					(0x0701)//版本号v7.1  20250804
+#define SW_VERSION					(0x0704)//版本号v7.4  20260614
 
 #define BROADCAST_ADDR              (0xFF)
 #define CHECK_ADDR_INVALID(addr)    (BROADCAST_ADDR != addr && addr != lock.address)
@@ -50,6 +50,7 @@ typedef struct {
 
 typedef struct {
     uint8_t faultState;
+    uint8_t faultFlag;
     uint8_t faultDectEnable;
     uint16_t faultDectLatency;
 }fault_control_t;

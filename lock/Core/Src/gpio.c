@@ -78,9 +78,10 @@ void lock_stop_detect(void)
 	uint8_t stateChange = 0;
 	if(lock.lockDetectState1  && !lock.lockDetectState2){
 		lock.lockState = LOCK_STATE_UNLOCK;//unlock state
-
+		lock.faultControl.faultFlag = 0;
 	}else if(!lock.lockDetectState1 && lock.lockDetectState2){
 		lock.lockState = LOCK_STATE_LOCK;//lock state
+		lock.faultControl.faultFlag = 0;
 	}
 	
 	if(lastState != lock.lockState){
