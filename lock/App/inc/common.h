@@ -23,7 +23,7 @@
 #define DELAY_BASE                  (10)//100ms*10 = 1s
 #define FLASH_FREQ                  (1)
 #define FAULT_DECT_TIME             (2)
-#define SW_VERSION					(0x0704)//版本号v7.4  20260614
+#define SW_VERSION					(0x0705)//版本号v7.5  20260614
 
 #define BROADCAST_ADDR              (0xFF)
 #define CHECK_ADDR_INVALID(addr)    (BROADCAST_ADDR != addr && addr != lock.address)
@@ -76,8 +76,8 @@ typedef struct {
 }cmd_control_t;
 
 typedef struct {
-    uint8_t state;
-    uint8_t flashOn;
+    volatile uint8_t state;
+    volatile uint8_t flashOn;
     uint16_t flashCnt;
 }led_task_ctrl_t;
 
@@ -117,8 +117,9 @@ enum {
 };
 
 enum {
-    LED_TASK_STATE_IDLE = 0,
-    LED_TASK_STATE_FLASH,
+    LED_TASK_STATE_IDLE = 0,//关闭闪烁
+    LED_TASK_STATE_FLASH,//单色双色
+    LED_TASK_STATE_BLINK,//双色交替跑马灯
 };
 
 enum {

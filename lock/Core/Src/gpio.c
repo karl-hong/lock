@@ -258,6 +258,28 @@ void Led_Task(void)
 			break;
 		}
 
+		case LED_TASK_STATE_BLINK:{
+			static uint8_t lastFlashOn = 0xFF;
+			static uint8_t blinkPhase = 3;
+
+			if(lastFlashOn != lock.ledTask.flashOn){
+				lastFlashOn = lock.ledTask.flashOn;
+				blinkPhase = (blinkPhase + 1) & 0x03;
+			}
+
+			if(blinkPhase == 0){
+				appSetLedState(GREEN_LED, LED_OFF);
+				appSetLedState(RED_LED, LED_ON);
+			}else if(blinkPhase == 2){
+				appSetLedState(GREEN_LED, LED_ON);
+				appSetLedState(RED_LED, LED_OFF);
+			}else{
+				appSetLedState(GREEN_LED, LED_OFF);
+				appSetLedState(RED_LED, LED_OFF);
+			}
+			break;
+		}
+
 		case LED_TASK_STATE_IDLE:{
 			if(lock.gunState){
 				appSetLedState(GREEN_LED, LED_ON);

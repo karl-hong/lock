@@ -117,7 +117,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
           }
       }
 
-      if(lock.ledTask.state == LED_TASK_STATE_FLASH){
+      if(lock.ledTask.state == LED_TASK_STATE_FLASH || lock.ledTask.state == LED_TASK_STATE_BLINK){
           lock.ledTask.flashCnt ++;
           if(FLASH_FREQ <= lock.ledTask.flashCnt){
               lock.ledTask.flashCnt = 0;
